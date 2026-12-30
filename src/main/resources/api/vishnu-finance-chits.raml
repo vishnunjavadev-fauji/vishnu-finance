@@ -1,0 +1,50 @@
+#%RAML 1.0
+title: vishnu-finance-chits
+version: v1
+traits:
+  request-queryParams: !include Reusable-Fragments/Traits/queryParams.raml
+  request-headers: !include Reusable-Fragments/Traits/Headers.raml
+types:
+  request-bodytypes: !include Reusable-Fragments/Types/Request-body.raml
+  Success-Response: !include Reusable-Fragments/Types/Success-Response.raml
+  Client-Response: !include Reusable-Fragments/Types/Client-Responce.raml
+  Server-Response: !include Reusable-Fragments/Types/Server-Response.raml
+resourceTypes:
+  resource_type: !include Reusable-Fragments/Resource-Types/resourceType.raml
+/loans:
+  description: to create loan account for customers
+  post:
+    is:
+      - request-headers
+    
+    body:
+      application/json:
+        type: request-bodytypes
+    responses:
+        201:
+            body:
+                application/json:
+                  type: Success-Response
+                    
+        400:
+          body:
+            application/json:
+             type: Client-Response
+        500:
+          body:
+            application/json:
+               type: Server-Response
+  /{loan_type}:
+    uriParameters:
+      loan_type:
+        type: string
+        enum: ["gold","home","vehicle","personal"]
+    type:
+      resource_type  
+                
+            
+      
+                
+
+
+      

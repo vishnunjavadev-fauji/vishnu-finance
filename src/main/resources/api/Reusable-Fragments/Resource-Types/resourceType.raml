@@ -1,0 +1,86 @@
+#%RAML 1.0 ResourceType
+get:
+      description: to fetch or retrieve the loan details belong to a specific loan type of a customer
+      is:
+        - request-queryParams
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                 [
+                  {
+                    "loan_id": "PERSONAL_1234",
+                    "loan_amount": 20000,
+                    "tenure": 60,
+                    "interest": 8
+                  },
+                  {
+                    "loan_id": "PERSONAL_5678",
+                    "loan_amount": 30000,
+                    "tenure": 40,
+                    "interest": 7
+                  }
+                ]
+        400:
+          body:
+            application/json:
+              example:
+                {
+                   "Client_Error": "Input is bad, pls try again"
+                }
+        500:
+          body:
+            application/json:
+              example:
+                {
+                   "server_error": "server not found"
+                 }
+put:
+      description: to update customer detils
+      body:
+        application/json:
+          example:
+             {
+            "customer_name": "hari",
+            "customer_id": "irah8808",
+            "loan_amount": 70000,
+            "tenure": 12,
+            loan_interest: 11,
+            loan_type: "home"
+          } 
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                {
+                  "message": "customer details updated successfully"
+                }
+patch:
+      description: to update particular field
+      body:
+        application/json:
+          example:
+            {
+             "loan_amount": 70000,
+            "tenure": 15 
+            }
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                {
+                  "successfully updated field"
+                }
+delete:
+      description: to delete particular account_id
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                {
+                  "message": "account deleted successfully"
+                }

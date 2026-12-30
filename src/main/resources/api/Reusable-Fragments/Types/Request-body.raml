@@ -1,0 +1,26 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+          customer_name:
+            type: string
+            required: false
+          customer_id:
+            type: string
+            required: true
+          loan_type:
+            type: string
+          loan_amount:
+            type: number
+          tenure:
+            type: number  
+          loan_interest:
+              type: number
+example: 
+          {
+            "customer_name": "vishnu",
+            "customer_id": "nvv9618",
+            "loan_amount": 50000,
+            "tenure": 19,
+            loan_interest: 10,
+            loan_type: gold
+          } 
